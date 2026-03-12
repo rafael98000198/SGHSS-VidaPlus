@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGHSS VidaPlus</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>SGHSS VidaPlus</h1>
+        <nav>
+            <button onclick="showSection('cadastro')">Novo Cadastro</button>
+            <button onclick="showSection('lista')">Lista de Espera</button>
+            <button onclick="showSection('telemedicina')">Telemedicina</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="cadastro" class="active">
+            <h2>Registro de Paciente</h2>
+            <form id="pacienteForm">
+                <input type="text" id="nome" placeholder="Nome Completo" required title="Preencha o nome">
+                <input type="number" id="cpf" placeholder="CPF (Apenas números)" required>
+                <input type="date" id="dataNasc" required>
+                <select id="prioridade">
+                    <option value="Normal">Atendimento Normal</option>
+                    <option value="Prioritário">Prioritário</option>
+                    <option value="Emergência">Emergência</option>
+                </select>
+                <button type="submit" class="btn-save">Finalizar Cadastro</button>
+            </form>
+        </section>
+
+        <section id="lista">
+            <h2>Pacientes em Espera</h2>
+            <div class="table-container">
+                <table id="tabelaPacientes">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Prioridade</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corpoTabela"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="telemedicina">
+            <h2>Módulo de Telemedicina</h2>
+            <div class="video-placeholder">
+                <p>Aguardando conexão com o Profissional de Saúde...</p>
+                <div class="status-dot"></div>
+            </div>
+            <button class="btn-tele" onclick="alert('Iniciando chamada de vídeo segura...')">Iniciar Teleconsulta</button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

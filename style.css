@@ -1,0 +1,27 @@
+/* Reset e Layout Base */
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background-color: #f0f2f5; }
+header { background-color: #004085; color: white; padding: 15px; text-align: center; }
+nav { margin-top: 10px; }
+nav button { background: #0056b3; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 4px; margin: 0 5px; }
+nav button:hover { background: #003366; }
+
+/* Controle de Seções */
+section { display: none; padding: 20px; max-width: 600px; margin: 20px auto; background: white; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+section.active { display: block; }
+
+/* Formulário e Tabela */
+form input, form select, .btn-save { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+.btn-save { background-color: #28a745; color: white; font-weight: bold; border: none; cursor: pointer; }
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+th { background-color: #f8f9fa; }
+
+/* Telemedicina */
+.video-placeholder { height: 200px; background: #333; color: #aaa; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 8px; margin-bottom: 15px; }
+.status-dot { width: 15px; height: 15px; background: #ffc107; border-radius: 50%; margin-top: 10px; animation: pulse 1.5s infinite; }
+.btn-tele { width: 100%; padding: 15px; background: #17a2b8; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+
+@keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+
+/* Responsividade */
+@media (max-width: 600px) { section { margin: 10px; } nav button { width: 90%; margin: 5px 0; } }
