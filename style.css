@@ -1,27 +1,44 @@
-/* Reset e Layout Base */
-body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background-color: #f0f2f5; }
-header { background-color: #004085; color: white; padding: 15px; text-align: center; }
-nav { margin-top: 10px; }
-nav button { background: #0056b3; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 4px; margin: 0 5px; }
-nav button:hover { background: #003366; }
+* { margin: 0; padding: 0; box-box: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body { background-color: #f0f2f5; color: #333; }
+.container { max-width: 900px; margin: 20px auto; padding: 20px; }
+.container-full { display: flex; align-items: center; justify-content: center; height: 100vh; background: linear-gradient(135deg, #007bff, #0056b3); }
 
-/* Controle de Seções */
-section { display: none; padding: 20px; max-width: 600px; margin: 20px auto; background: white; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-section.active { display: block; }
+/* Login */
+.login-box { background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); text-align: center; width: 350px; }
+.logo-circle { font-size: 50px; color: #007bff; margin-bottom: 10px; }
+.input-group input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; }
+.btn-primary { width: 100%; padding: 12px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+.footer-login { font-size: 12px; color: #777; margin-top: 15px; }
 
-/* Formulário e Tabela */
-form input, form select, .btn-save { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
-.btn-save { background-color: #28a745; color: white; font-weight: bold; border: none; cursor: pointer; }
-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
-th { background-color: #f8f9fa; }
+/* Dashboard */
+.main-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #007bff; padding-bottom: 15px; margin-bottom: 25px; }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+.card { background: white; padding: 30px; border-radius: 12px; text-align: center; cursor: pointer; transition: 0.3s; border: 1px solid #eee; }
+.card:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-color: #007bff; }
+.card.disabled { opacity: 0.6; cursor: not-allowed; background: #fafafa; }
+.card .icon { font-size: 40px; margin-bottom: 10px; }
+
+/* Formulário e Listas */
+.form-container { background: white; padding: 25px; border-radius: 10px; margin-bottom: 20px; }
+.input-row { display: flex; gap: 10px; margin-bottom: 10px; }
+.input-row input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+input[type="tel"] { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 5px; }
+.btn-success { width: 100%; padding: 12px; background: #28a745; color: white; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; }
+.styled-list { list-style: none; margin-top: 15px; }
+.styled-list li { background: white; padding: 12px; margin-bottom: 8px; border-left: 5px solid #28a745; border-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
 
 /* Telemedicina */
-.video-placeholder { height: 200px; background: #333; color: #aaa; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 8px; margin-bottom: 15px; }
-.status-dot { width: 15px; height: 15px; background: #ffc107; border-radius: 50%; margin-top: 10px; animation: pulse 1.5s infinite; }
-.btn-tele { width: 100%; padding: 15px; background: #17a2b8; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+.video-interface { background: #000; border-radius: 15px; overflow: hidden; }
+.video-main { height: 400px; display: flex; align-items: center; justify-content: center; color: white; text-align: center; }
+.video-controls { background: #222; padding: 15px; display: flex; justify-content: space-around; color: white; font-size: 14px; align-items: center; }
+.btn-danger-small { background: #dc3545; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; }
 
-@keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+.btn-danger { background: #dc3545; color: white; border: none; padding: 8px 20px; border-radius: 5px; cursor: pointer; }
+.btn-link { background: none; border: none; color: #007bff; cursor: pointer; font-weight: bold; font-size: 16px; margin-bottom: 10px; }
+.header-back { display: flex; flex-direction: column; margin-bottom: 20px; }
 
 /* Responsividade */
-@media (max-width: 600px) { section { margin: 10px; } nav button { width: 90%; margin: 5px 0; } }
+@media (max-width: 600px) {
+    .input-row { flex-direction: column; }
+    .container { padding: 10px; }
+}
