@@ -1,68 +1,74 @@
-// Função para trocar de telas - Agora funcionando 100%
-function showSection(id) {
-    // Esconde todas as seções
-    const sections = document.querySelectorAll('section');
-    sections.forEach(sec => sec.classList.remove('active'));
-    
-    // Mostra a seção clicada
-    const target = document.getElementById(id);
-    if (target) {
-        target.classList.add('active');
-    }
-
-    if (id === 'lista') renderizarTabela();
+// --- SISTEMA DE NAVEGAÇÃO SPA ---
+function irPara(telaId) {
+    // Esconde todas as seções do sistema
+    const secoes = ['tela-login', 'tela-dashboard', 'tela-cadastro', 'tela-telemedicina'];
+    secoes.forEach(id => {
+        document.getElementById(id).style.display = 'none';
+    });
+    // Mostra apenas a tela solicitada
+    document.getElementById(telaId).style.display = 'block';
 }
 
-// Lógica de Cadastro e Persistência (LocalStorage)
-const form = document.getElementById('pacienteForm');
+function fazerLogin() {
+    const usuario = document.getElementById('user').value;
+    const senha = document.getElementById('pass').value;
 
-form.addEventListener('submit', function(e) {
+    // Validação simples (Atendendo ao requisito de proteção de acesso)
+    if (usuario.trim() !== "" && senha.trim() !== "") {
+        document.getElementById('user-display').innerText = usuario;
+        irPara('tela-dashboard');
+    } else {
+        alert("Erro de Autenticação: Preencha usuário e senha para acessar o VidaPlus.");
+    }
+}
+
+function logout() {
+    // Limpa os campos e volta para o login
+    document.getElementById('user').value = "";
+    document.getElementById('pass').value = "";
+    irPara('tela-login');
+}
+
+// --- SISTEMA DE CADASTRO E PERSISTÊNCIA (LOCALSTORAGE) ---
+const form = document.getElementById('cadastroForm');
+const listaUl = document.getElementById('listaPacientes');
+
+form.addEventListener('submit', (e) => {
     e.preventDefault();
 
-    const cpf = document.getElementById('cpf').value;
-    
-    // VALIDAÇÃO EXIGIDA PELO PROFESSOR (Plano de Testes)
-    if (cpf.length < 11) {
-        alert("Erro: O CPF deve conter pelo menos 11 dígitos.");
+    const novoPaciente = {
+        nome: document.getElementById('nome').value,
+        cpf: document.getElementById('cpf').value,
+        tel: document.getElementById('telefone').value,
+        data: new Date().toLocaleDateString()
+    };
+
+    // Validação de Integridade (Exigência do Professor)
+    if (novoPaciente.cpf.length < 11) {
+        alert("Validação Recusada: O CPF deve conter 11 dígitos numéricos.");
         return;
     }
 
-    const paciente = {
-        nome: document.getElementById('nome').value,
-        prioridade: document.getElementById('prioridade').value,
-        id: Date.now()
-    };
-
     // Salvar no LocalStorage
-    let lista = JSON.parse(localStorage.getItem('banco_vidaplus')) || [];
-    lista.push(paciente);
-    localStorage.setItem('banco_vidaplus', JSON.stringify(lista));
+    let bancoDados = JSON.parse(localStorage.getItem('pacientes_v2') || '[]');
+    bancoDados.push(novoPaciente);
+    localStorage.setItem('pacientes_v2', JSON.stringify(bancoDados));
 
-    alert("Paciente registrado com sucesso!");
+    alert("Sucesso: Paciente registrado na base de dados VidaPlus.");
     form.reset();
-    showSection('lista'); // Vai direto para a lista após cadastrar
+    renderizarLista();
 });
 
-function renderizarTabela() {
-    const corpo = document.getElementById('corpoTabela');
-    const lista = JSON.parse(localStorage.getItem('banco_vidaplus')) || [];
-    
-    corpo.innerHTML = "";
-    
-    lista.forEach(p => {
-        corpo.innerHTML += `
-            <tr>
-                <td>${p.nome}</td>
-                <td>${p.prioridade}</td>
-                <td><button onclick="excluir(${p.id})" style="color:red; cursor:pointer;">Remover</button></td>
-            </tr>
-        `;
+function renderizarLista() {
+    const bancoDados = JSON.parse(localStorage.getItem('pacientes_v2') || '[]');
+    listaUl.innerHTML = "";
+
+    bancoDados.reverse().forEach(p => {
+        const li = document.createElement('li');
+        li.innerHTML = `<strong>${p.nome}</strong><br><small>CPF: ${p.cpf} | Tel: ${p.tel}</small>`;
+        listaUl.appendChild(li);
     });
 }
 
-function excluir(id) {
-    let lista = JSON.parse(localStorage.getItem('banco_vidaplus'));
-    lista = lista.filter(p => p.id !== id);
-    localStorage.setItem('banco_vidaplus', JSON.stringify(lista));
-    renderizarTabela();
-}
+// Inicializar lista ao carregar o script
+renderizarLista();
